@@ -6,7 +6,7 @@ Le tag Git `prototype` correspond au kit initial. Les 18 captures locales couvre
 
 Huit titres et deux descriptions du kit étaient identiques à la source. Le titre de la consultation différait. Les neuf URL canoniques concordaient à la barre finale de l’accueil près. La source contenait entre deux et neuf scripts JSON-LD par page. La refonte regroupe WebPage et LocalBusiness dans un graphe et complète les descriptions. Les coordonnées et horaires du graphe suivent les valeurs publiées.
 
-Des différences de rédaction sont présentes dans les introductions de l’accueil, de la chiropraxie, de la biographie de Charlène et de la page Patients. Contact ajoute un avertissement concernant les données médicales et un titre d’accès. Les contenus du kit ont servi de base. Le lien vide vers davantage de témoignages reste absent.
+Des différences de rédaction sont présentes dans les introductions de l’accueil, de la chiropraxie, de la biographie de Charlène et de la page Patients. Contact ajoute un avertissement concernant les données médicales et un titre d’accès. Les contenus du kit ont servi de base. Le bloc de témoignages a ensuite été retiré à la demande du responsable du site.
 
 ## Vérifications locales
 
@@ -31,8 +31,15 @@ Des différences de rédaction sont présentes dans les introductions de l’acc
 
 ## Préproduction Vercel
 
-[Site de recette](https://chiro-montcuq-preprod.vercel.app/) · [Démonstration de l’éditeur](https://chiro-montcuq-preprod.vercel.app/admin)
+[Site de recette](https://chiro-montcuq-preprod.vercel.app/) · [Administration](https://chiro-montcuq-preprod.vercel.app/admin)
 
 La révision 91d5a52 a été déployée directement par la CLI Vercel sur le projet dédié. Le raccordement Git automatique a renvoyé HTTP 400. La publication sur le domaine du cabinet n’a pas été effectuée.
 
-Recette HTTPS réussie sur les neuf routes aux cinq largeurs, avec 198 liens internes vérifiés. Les en-têtes noindex, nofollow, noarchive et le fichier robots.txt ont été contrôlés. Le lecteur YouTube répond en HTTP 200 et la lecture démarre. Le repère Google Maps apparaît au 73 rue Marcel Bourrières. L’API de l’éditeur refuse les requêtes anonymes. Sans connexion au compte Supabase du cabinet, l’éditeur s’ouvre en démonstration et ne conserve aucune modification.
+Recette HTTPS réussie sur les neuf routes aux cinq largeurs, avec 198 liens internes vérifiés. Les en-têtes noindex, nofollow, noarchive et le fichier robots.txt ont été contrôlés. Le lecteur YouTube répond en HTTP 200 et la lecture démarre. Le repère Google Maps apparaît au 73 rue Marcel Bourrières. L’API de l’éditeur refuse les requêtes anonymes. Cette première version proposait une démonstration sans persistance.
+
+
+## Édition visuelle et Supabase
+
+Le projet du cabinet utilise la région Paris sur le forfait gratuit. La migration a été appliquée, les inscriptions publiques et anonymes sont désactivées. La fonction de lecture de la publication répond en HTTP 200 et les lectures anonymes des tables des brouillons et des éditeurs renvoient HTTP 401.
+
+Le contenu de départ reste embarqué pour la première publication. Les blocs de texte passent par un éditeur visuel et les modifications sont enregistrées au format JSON structuré. Le rendu échappe les textes et n’accepte que les types de blocs et de styles autorisés. Tests sur ordinateur et mobile, avec sauvegarde locale, rechargement et aperçu des styles.

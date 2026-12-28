@@ -106,7 +106,7 @@ body{overflow-wrap:break-word}
 .banner em{color:var(--accent)}
 .inside h1{max-width:18em}
 .row,.tri,.foot{display:grid;grid-template-columns:38% minmax(0,1fr);gap:7vw}
-.row,.pratique,.lead,.plan,.quote,.legal{padding:5.4vw var(--pad)}
+.row,.pratique,.lead,.plan,.legal{padding:5.4vw var(--pad)}
 .row>div,.tri>div,.foot>div,.chapters>div{min-width:0}
 .row,.lead,.legal,.tri,footer{font-size:clamp(16px,1.22vw,22px);line-height:1.67}
 .row h2,.legal h2,.pratique h2,.chapters h2{font-size:clamp(33px,3.3vw,75px);margin-bottom:1.5rem;line-height:1.15}
@@ -119,7 +119,7 @@ body{overflow-wrap:break-word}
 .bio h3{font:400 clamp(36px,3.6vw,78px) Fital;letter-spacing:-.05em;margin-bottom:.6em}
 .portrait{position:sticky;top:3vw}
 .portrait img{border-radius:50vw 50vw 0 0;max-height:85vh;object-fit:cover;object-position:center 16%}
-.cream,.quote{background:#eee7d8}
+.cream{background:#eee7d8}
 .sage,footer{background:#232b1d;color:var(--paper)}
 .sage h2,.foot .brand svg{color:var(--accent)}
 .link,.row a[href^=tel],.foot a[href^=tel]{display:inline-block;font-weight:600;line-height:1.5;border-bottom:1px solid;margin-top:.7em}
@@ -127,8 +127,6 @@ body{overflow-wrap:break-word}
 .tri{grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:4vw}
 .tri>div{border-top:1px solid #22291866;padding-top:2em}
 .tri .cta,.contact .cta{margin:1.3em 0}
-.quote{text-align:center}.quote .kicker{justify-content:center}
-blockquote{font:400 clamp(24px,2.45vw,55px)/1.44 Fital;letter-spacing:-.04em;max-width:33em;margin:1.3em auto}
 .foot{grid-template-columns:1fr .85fr 1.35fr;padding:5vw var(--pad);gap:5vw}
 .foot .brand{margin-bottom:1.4em}
 .foot>div:nth-child(2) a{display:block;margin-bottom:.38em}
@@ -169,7 +167,7 @@ form p{font-size:14px}
 }
 @media(max-width:760px){
 .row,.tri,.foot,.chapters{display:block}
-.row,.pratique,.lead,.plan,.quote,.legal,.foot{padding-block:38px}
+.row,.pratique,.lead,.plan,.legal,.foot{padding-block:38px}
 .row>div+div,.foot>div+div,.tri>div+div{margin-top:28px}
 .row h2,.chapters h2,.pratique h2,.legal h2{font-size:clamp(29px,8vw,40px)}
 .inside .banner{padding-block:42px}.banner h1{font-size:8vw}

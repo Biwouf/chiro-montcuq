@@ -17,8 +17,8 @@ export default async function handler(req, res) {
       return res.json({
         version: state.version,
         live: readContent(state.published),
-        draft: state.draft,
-        previous: state.previous,
+        draft: state.draft ? readContent(state.draft) : null,
+        previous: state.previous ? readContent(state.previous) : null,
         publishedAt: state.published_at ?? null,
       })
     if (req.method !== 'POST') return res.status(405).end()

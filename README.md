@@ -14,7 +14,7 @@ Pour tester les brouillons sur une machine de développement, lancer `LOCAL_EDIT
 
 ## Gestion des contenus
 
-Choisir une rubrique dans la colonne de gauche ou la liste sur téléphone. Les coordonnées, les tarifs et les horaires sont communs à toutes les pages. Les portraits et biographies ont chacun leur rubrique. Les contenus longs utilisent une ligne par paragraphe, ** pour le gras, ## pour les titres et un tiret pour chaque puce.
+Choisir une rubrique dans la colonne de gauche ou la liste sur téléphone. Les coordonnées, les tarifs et les horaires sont communs à toutes les pages. Les portraits et biographies ont chacun leur rubrique. La barre de mise en forme permet de choisir un paragraphe, un titre ou un sous-titre, de mettre en gras, en italique ou de souligner du texte, de créer des listes à puces ou numérotées et d’annuler ou rétablir les modifications.
 
 **Aperçu** montre les saisies en cours sur ordinateur ou mobile. **Enregistrer** met à jour le brouillon partagé de toutes les rubriques. **Publier** demande confirmation et remplace la version en ligne. Faire valider les textes médicaux par les praticiens avant publication. Pour annuler une publication, charger **Publication précédente**, vérifier l’aperçu puis publier de nouveau.
 

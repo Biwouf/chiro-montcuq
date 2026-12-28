@@ -4,12 +4,18 @@ import { createPortal } from 'react-dom'
 import { createClient } from '@supabase/supabase-js'
 import { local, connected } from '../lib/store'
 import { routes, pageKey } from '../lib/site'
-import { contentSchema } from '../lib/validation'
+import dynamic from 'next/dynamic'
+import { formatted } from '../lib/rich'
+import { contentSchema, readContent } from '../lib/validation'
 import initial from '../content/initial.json'
 import { Brand } from '../components/Common'
 import Site from '../components/Site'
 import styles from '../styles/admin.module.css'
 
+const RichField = dynamic(() => import('../components/RichField'), {
+  ssr: false,
+  loading: () => <p>Chargement de l’éditeur…</p>,
+})
 export function getServerSideProps({ res }) {
   res.setHeader('Cache-Control', 'private, no-store')
   return { props: { mode: local ? 'local' : connected ? 'supabase' : 'demo' } }
@@ -36,8 +42,6 @@ const labels = {
   practice: 'Titre du bloc pratique',
   appointments: 'Prise de rendez-vous',
   info: 'Informations pratiques',
-  quote: 'Témoignage',
-  author: 'Signature du témoignage',
   degrees: 'Diplômes et parcours',
   bio: 'Biographie',
   common: 'Points communs',
@@ -386,8 +390,8 @@ function Workspace({ record, api, client, mode, leave }) {
               </p>
             ) : (
               <p>
-                Une ligne par paragraphe. Utilisez **gras**, ## pour un titre, ### pour un sous-titre, -
-                pour une puce et 1. pour une liste numérotée.
+                Sélectionnez du texte pour le mettre en forme. Ouvrez l’aperçu pour vérifier le résultat
+                sur ordinateur ou mobile.
               </p>
             )}
             <fieldset disabled={busy} className={styles.fields}>
@@ -399,12 +403,17 @@ function Workspace({ record, api, client, mode, leave }) {
                 }
                 const photo = key === 'image' || key.startsWith('photo')
                 const long =
-                  original.length > 75 || original.includes('\n') || ['seo', 'description'].includes(key)
+                  formatted(key) ||
+                  original.length > 75 ||
+                  original.includes('\n') ||
+                  ['seo', 'description'].includes(key)
                 const name = label(key, original)
                 const props = { value: current, onChange: (e) => change(e.target.value) }
                 return (
                   <div key={id + key} className={long || photo ? styles.full : undefined}>
-                    {photo ? (
+                    {formatted(key) ? (
+                      <RichField name={name} value={current} change={change} busy={busy} />
+                    ) : photo ? (
                       <>
                         <b>{name}</b>
                         <Photos original={original} value={current} change={change} client={client} />
@@ -458,7 +467,7 @@ export default function Admin({ mode }) {
   }
   useEffect(() => {
     if (mode === 'demo') {
-      setRecord({ live: initial })
+      setRecord({ live: readContent() })
       return
     }
     if (mode === 'local') {

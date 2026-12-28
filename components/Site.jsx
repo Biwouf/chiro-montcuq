@@ -3,45 +3,45 @@ import { address, paths, routes, pageKey } from '../lib/site'
 import { Header, Footer, Icon, Cta, Hours, Phone, Location, Access, Fees } from './Common'
 import ContactForm from './ContactForm'
 
-function inline(value) {
-  return value.split(/\*\*(.+?)\*\*/g).map((text, i) => (i % 2 ? <strong key={i}>{text}</strong> : text))
+const marks = { bold: 'strong', italic: 'i', underline: 'u' }
+function Inline({ parts = [] }) {
+  return parts.map((part, i) => {
+    if (part.type === 'hardBreak') return <br key={i} />
+    return (part.marks || []).reduce((node, mark) => {
+      const Tag = marks[mark.type]
+      return <Tag key={i}>{node}</Tag>
+    }, part.text)
+  })
 }
-// Texte brut, titres et listes uniquement. React échappe tout contenu saisi.
+// Aucun HTML libre. Seuls les blocs validés sont rendus.
 export function Text({ value }) {
-  const blocks = []
-  for (const line of value
-    .split('\n')
-    .map((s) => s.trim())
-    .filter(Boolean)) {
-    const tag = line.startsWith('### ')
-      ? 'h3'
-      : line.startsWith('## ')
-        ? 'h2'
-        : line.startsWith('- ')
-          ? 'ul'
-          : line.startsWith('1. ')
-            ? 'ol'
-            : 'p'
-    const text = line.replace(/^(### |## |- |1\. )/, '')
-    if (['ul', 'ol'].includes(tag) && blocks.at(-1)?.tag === tag) blocks.at(-1).lines.push(text)
-    else blocks.push({ tag, lines: [text] })
-  }
-  return blocks.map(({ tag: Tag, lines }, i) => (
-    <Tag key={i}>
-      {['ul', 'ol'].includes(Tag) ? lines.map((l, j) => <li key={j}>{inline(l)}</li>) : inline(lines[0])}
-    </Tag>
-  ))
+  return value.content.map((block, i) => {
+    if (block.type === 'bulletList' || block.type === 'orderedList') {
+      const List = block.type === 'bulletList' ? 'ul' : 'ol'
+      return (
+        <List key={i} start={block.attrs?.start} type={block.attrs?.type || undefined}>
+          {block.content.map((item, j) => (
+            <li key={j}>
+              <Inline parts={item.content[0].content} />
+            </li>
+          ))}
+        </List>
+      )
+    }
+    const Tag = block.type === 'heading' ? (block.attrs.level === 2 ? 'h2' : 'h3') : 'p'
+    return <Tag key={i}>{block.content ? <Inline parts={block.content} /> : <br />}</Tag>
+  })
 }
 function Row({ value, style = '', id, left, children, split = 1 }) {
-  const lines = value.split('\n')
+  const lines = value.content
   return (
     <section className={'row ' + style} id={id}>
       <div>
-        <Text value={lines.slice(0, split).join('\n')} />
+        <Text value={{ content: lines.slice(0, split) }} />
         {left}
       </div>
       <div>
-        <Text value={lines.slice(split).join('\n')} />
+        <Text value={{ content: lines.slice(split) }} />
         {children}
       </div>
     </section>
@@ -144,7 +144,7 @@ function Home({ data, p }) {
               {c.name} {c.place}
             </p>
             <Location c={c} />
-            <p>{c.near}</p>
+            <Text value={c.near} />
             <a className="link" href={paths[6] + '#acces'}>
               Localiser le cabinet sur une carte
             </a>
@@ -152,7 +152,7 @@ function Home({ data, p }) {
           <div>
             <h3>Prendre rendez-vous</h3>
             <Hours hours={hours} />
-            <p>{p.appointments}</p>
+            <Text value={p.appointments} />
             <p>
               {c.name} {c.place}
             </p>
@@ -167,14 +167,6 @@ function Home({ data, p }) {
             </a>
           </div>
         </div>
-      </section>
-      <section className="quote">
-        <div className="kicker">
-          <i />
-          Témoignages
-        </div>
-        <blockquote>{p.quote}</blockquote>
-        {p.author}
       </section>
     </>
   )
@@ -338,7 +330,7 @@ function Practical({ p, data }) {
       </section>
       <Access c={c}>
         <Location c={c} />
-        <p>{c.near}</p>
+        <Text value={c.near} />
       </Access>
       <Row value={p.refund} style="cream" />
     </>

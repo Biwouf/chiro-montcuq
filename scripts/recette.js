@@ -45,6 +45,8 @@ try {
           if (!/^(https:|tel:)/.test(href)) links.push(new URL(href, base + path))
       }
       if (i === 0) {
+        assert.equal(await page.locator('blockquote,.quote').count(), 0)
+        assert.doesNotMatch(await page.locator('main').innerText(), /témoignage/i)
         const cta = page.locator('.hero a')
         const box = await cta.boundingBox()
         assert.ok(box.y + box.height < page.viewportSize().height)
