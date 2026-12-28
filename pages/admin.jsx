@@ -10,6 +10,7 @@ import { contentSchema, readContent } from '../lib/validation'
 import initial from '../content/initial.json'
 import { Brand } from '../components/Common'
 import Site from '../components/Site'
+import Account from '../components/Account'
 import styles from '../styles/admin.module.css'
 
 const RichField = dynamic(() => import('../components/RichField'), {
@@ -280,6 +281,7 @@ function Workspace({ record, api, client, mode, leave }) {
         <a href="/" target="_blank" rel="noopener">
           Voir le site ↗
         </a>
+        {client && <Account client={client} />}
         {client && (
           <button
             onClick={() => {

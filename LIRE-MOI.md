@@ -4,12 +4,18 @@
 
 Utiliser Node 24. Copier les variables nécessaires de `.env.example` dans `.env.local` ou les saisir dans les paramètres Vercel. Ne jamais versionner de clé privée, d’adresse de recette ou de mot de passe.
 
-1. Créer le projet Supabase du cabinet sur l’offre gratuite en Europe. Exécuter la migration de `supabase/migrations/` dans le SQL Editor. Les tables utilisent RLS. Le site public appelle uniquement la fonction de lecture de la publication.
-2. Désactiver les inscriptions publiques dans Auth. Créer un utilisateur dans Authentication pour chaque éditeur autorisé, lui donner son propre accès et copier son UUID. Le compte du tableau de bord Supabase est distinct de ces comptes.
-3. En tant que propriétaire, exécuter la requête suivante avec l’UUID réel de chaque éditeur.
+1. Créer le projet Supabase du cabinet sur l’offre gratuite en Europe. Exécuter les migrations de `supabase/migrations/` dans l’ordre de leur nom dans le SQL Editor. Les tables utilisent RLS. Le site public appelle uniquement la fonction de lecture de la publication.
+2. Désactiver les inscriptions publiques dans Auth. Prévoir un utilisateur dans Authentication pour chaque éditeur autorisé et activer la vérification du mot de passe actuel lors des changements. Le compte du tableau de bord Supabase est distinct de ces comptes.
+3. Pour préparer un nouvel accès, le propriétaire peut réserver une adresse avant la création du compte dans Authentication. Cette réservation privée est consommée lors de la première confirmation. Une suppression ultérieure des droits ne redonne aucun accès automatique. Les adresses à inviter restent hors du dépôt.
 
 ```sql
-insert into public.site_editors(user_id) values ('UUID-DE-L-EDITEUR');
+insert into cabinet_private.pending_editors(email) values ('adresse@example.org');
+```
+
+Pour un utilisateur déjà confirmé, accorder les droits avec son UUID réel si nécessaire.
+
+```sql
+insert into public.site_editors(user_id) values ('UUID-DE-L-EDITEUR') on conflict do nothing;
 ```
 
 4. Renseigner `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` puis recompiler. Aucune clé de service nécessaire. La première ouverture du backoffice précharge les textes du dépôt. Les versions sont stockées dans la ligne unique de site_content. Le numéro de version protège les sauvegardes concurrentes.

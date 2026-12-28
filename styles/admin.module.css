@@ -378,3 +378,46 @@
     font-size: 27px;
   }
 }
+.account {
+  color: #222918;
+  background: #fffefa;
+  border: 0;
+  border-radius: 16px;
+  width: min(460px, 94vw);
+  padding: clamp(18px, 4vw, 36px);
+}
+.account::backdrop {
+  background: #121c10ae;
+}
+.account form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.account h2 {
+  font-size: 36px;
+}
+.account form p {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.account label {
+  font-size: 14px;
+}
+.account input {
+  margin-top: 5px;
+  border-radius: 8px;
+  background: #fff;
+}
+.account form div {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.account form button {
+  margin: 0;
+}
+.account output:empty {
+  display: none;
+}
