@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.chiro-montcuq.fr/sitemap.xml
