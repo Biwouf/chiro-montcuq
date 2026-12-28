@@ -28,3 +28,11 @@ Des différences de rédaction sont présentes dans les introductions de l’acc
 - Confirmer l’expéditeur et le destinataire SMTP puis contrôler la réception effective et le repli téléphonique.
 - Faire valider tarifs, horaires, textes médicaux, photos, mentions légales et traitements liés à Maps et YouTube. Les références à Simplébo proviennent du site antérieur.
 - Refaire la recette des services externes sur le domaine final avant ouverture à l’indexation.
+
+## Préproduction Vercel
+
+[Site de recette](https://chiro-montcuq-preprod.vercel.app/) · [Démonstration de l’éditeur](https://chiro-montcuq-preprod.vercel.app/admin)
+
+La révision 91d5a52 a été déployée directement par la CLI Vercel sur le projet dédié. Le raccordement Git automatique a renvoyé HTTP 400. La publication sur le domaine du cabinet n’a pas été effectuée.
+
+Recette HTTPS réussie sur les neuf routes aux cinq largeurs, avec 198 liens internes vérifiés. Les en-têtes noindex, nofollow, noarchive et le fichier robots.txt ont été contrôlés. Le lecteur YouTube répond en HTTP 200 et la lecture démarre. Le repère Google Maps apparaît au 73 rue Marcel Bourrières. L’API de l’éditeur refuse les requêtes anonymes. Sans connexion au compte Supabase du cabinet, l’éditeur s’ouvre en démonstration et ne conserve aucune modification.
