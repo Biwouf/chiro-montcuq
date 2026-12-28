@@ -1,0 +1,8 @@
+.local
+.env*
+docs
+scripts
+tests
+supabase
+*.zip
+BRIEF.md

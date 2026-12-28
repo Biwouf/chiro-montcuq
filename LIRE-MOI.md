@@ -1,21 +1,37 @@
-# Centre Chiropratique Montcuq
+# Exploitation et recette
 
-## Visiter le site
+## Configuration
 
-Ouvrir public/index.html dans un navigateur. Les neuf pages sont accessibles en local, avec leurs styles, polices et photos. Les liens de réservation, la carte, le formulaire actuel et la vidéo nécessitent Internet.
+Utiliser Node 24. Copier les variables nécessaires de `.env.example` dans `.env.local` ou les saisir dans les paramètres Vercel. Ne jamais versionner de clé privée, d’adresse de recette ou de mot de passe.
 
-La carte Google Maps se charge sans clic à l’approche du bloc Accéder au cabinet sur les pages Infos pratiques et Contact.
+1. Créer le projet Supabase du cabinet sur l’offre gratuite en Europe. Exécuter la migration de `supabase/migrations/` dans le SQL Editor. Les tables utilisent RLS. Le site public appelle uniquement la fonction de lecture de la publication.
+2. Désactiver les inscriptions publiques dans Auth. Créer un utilisateur dans Authentication pour chaque éditeur autorisé, lui donner son propre accès et copier son UUID. Le compte du tableau de bord Supabase est distinct de ces comptes.
+3. En tant que propriétaire, exécuter la requête suivante avec l’UUID réel de chaque éditeur.
 
-Ouverte comme fichier local, la page La chiropraxie ouvre la vidéo dans un nouvel onglet YouTube. En HTTP ou HTTPS, la lecture intégrée se lance au clic et un lien direct reste disponible.
+```sql
+insert into public.site_editors(user_id) values ('UUID-DE-L-EDITEUR');
+```
 
-## Tester le serveur
+4. Renseigner `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` puis recompiler. Aucune clé de service nécessaire. La première ouverture du backoffice précharge les textes du dépôt. Les versions sont stockées dans la ligne unique de site_content. Le numéro de version protège les sauvegardes concurrentes.
+5. Pour retirer un droit, supprimer uniquement l’entrée de l’utilisateur concerné dans site_editors. Les fichiers publics déjà importés restent disponibles. Les éditeurs peuvent lister et ajouter des fichiers JPEG, WebP et PNG de 3 Mo maximum.
 
-Avec Python 3.10 ou plus récent, lancer `python3 serveur.py` dans ce dossier puis ouvrir http://127.0.0.1:8080/. Les routes reprennent celles du site actuel, sans extension. Le serveur local est réservé aux essais. Les fichiers HTML sont directement modifiables dans public. Le style et les interactions sont dans public/assets/site.css et public/assets/site.js.
+## Envoi des messages
 
-## Mise en ligne
+Configurer SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, MAIL_FROM et MAIL_TO. Le port 465 utilise TLS implicite, les autres exigent STARTTLS. Déployer à nouveau et confirmer un envoi fictif sur la boîte de recette avant de renseigner la boîte définitive. Sans configuration, seule la prise de contact téléphonique est active. La limite de six tentatives par minute s’applique par instance. Prévoir une limite par IP dans le pare-feu Vercel avant le lancement.
 
-Utiliser un hébergement WSGI derrière HTTPS avec le point d’entrée `serveur:application`. Servir uniquement le dossier public pour les ressources statiques. Conserver les routes /configuration.json et /contact sur le serveur WSGI. Prévoir une limitation de débit en amont et éviter la journalisation du contenu des formulaires.
+## Déploiement et sauvegarde
 
-Le formulaire local reste en aperçu tant que la messagerie est absente. La page propose alors le formulaire du site en production. Configurer les variables d’environnement SMTP_HOST, SMTP_PORT (465 par défaut, TLS implicite), SMTP_USER, SMTP_PASSWORD, MAIL_FROM et MAIL_TO en dehors du dossier public. Confirmer l’adresse de réception avec le cabinet et effectuer un envoi de test avant bascule. Ne pas utiliser ce formulaire pour les informations médicales. Le site ne conserve pas les messages dans une base de données.
+Conserver INDEX_SITE à false pendant la recette. Le projet Vercel dédié à la préproduction peut utiliser sa propre branche principale et son adresse stable en vercel.app. L’en-tête X-Robots-Tag et robots.txt bloquent l’indexation par défaut. Toute personne disposant de l’adresse peut consulter la préproduction si la protection Vercel est désactivée. Ne pas inclure de données patient.
 
-Avant publication, faire valider les contenus de santé, les tarifs et les mentions légales repris de l’ancien site, notamment les références à Simplébo, à l’hébergeur et aux cookies. Vérifier la réservation MDSL, la carte Google Maps et la vidéo YouTube depuis le domaine final. Le site en production n’a pas été modifié.
+Les pages sont préconstruites par Next.js. Une publication déclenche leur régénération et une actualisation horaire complète ce mécanisme. Si la lecture de Supabase échoue, Next.js conserve la dernière page générée. Un nouveau déploiement avec une base inaccessible doit échouer plutôt que rétablir les tarifs initiaux.
+
+Avant bascule, conserver une sauvegarde de la base, télécharger séparément le bucket photos et conserver un export de l’ancien site. L’éditeur conserve la publication précédente. Pour une restauration plus ancienne, restaurer le contenu sauvegardé dans un brouillon, contrôler et republier. En cas de problème de code, rétablir le déploiement précédent dans Vercel. Prévoir le retour des DNS vers l’ancien hébergement en cas d’incident de bascule.
+
+Vérifier le domaine du cabinet, la validation des informations légales et les services tiers avant d’activer INDEX_SITE=true uniquement sur la production finale. L’administration reste exclue de l’indexation.
+
+## Tests
+
+- `npm test` vérifie les contenus et l’envoi à un serveur SMTP local éphémère. OpenSSL est nécessaire.
+- `npm run build` puis `npm start` servent la version compilée.
+- Installer Chromium via `npx playwright install chromium` si nécessaire. Lancer `npm run recette` depuis une seconde console. BASE_URL permet de tester une préproduction non indexée utilisant les valeurs initiales. Les captures restent dans `.local/`.
+- Pour retrouver le prototype autonome, extraire le tag Git `prototype` dans un dossier vide avec `git archive prototype | tar -x -C /chemin/vers/le/dossier`. Ouvrir son public/index.html ou y lancer `python3 serveur.py`, puis exécuter `node scripts/reference.js` depuis le dépôt principal. Ce script compare les pages au site public et capture les 18 références sur le port 8080.

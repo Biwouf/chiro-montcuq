@@ -6,3 +6,12 @@
 __pycache__/
 *.py[cod]
 *.log
+
+Montcuq-demarrage.zip
+node_modules/
+.vercel/
+.local/
+supabase/.temp/
+
+.next/
+out/
