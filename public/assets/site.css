@@ -11,7 +11,7 @@ svg{width:1.28em;flex:none;vertical-align:middle}em{font-style:normal}
 header,nav,.brand,.phone,.details,.details a,.cta a,.kicker{display:flex;align-items:center}
 header{height:clamp(82px,7vw,125px);padding:0 var(--pad);justify-content:space-between;position:relative;z-index:3;font-size:clamp(13px,1.04vw,21px);font-weight:500}
 .brand{text-align:left;gap:.7vw;font:600 1.05em/1.1 Fbody;letter-spacing:-.03em}
-.brand svg{width:3.55vw;min-width:42px}
+.brand img{height:clamp(48px,4.2vw,76px);width:auto}
 .brand strong{font:400 1.65em/.98 var(--title);letter-spacing:-.05em}
 nav{gap:1.75vw}nav>*{position:relative;white-space:nowrap;padding:.7em 0}
 nav>*:after{content:'';position:absolute;bottom:.22em;left:0;width:0;height:1.5px;background:currentColor;transition:width .18s}
@@ -33,7 +33,7 @@ h1{font-size:5.7vw}h3{font-size:2.15vw}
 .details a:last-child{gap:1.2em}.details a:last-child svg{width:1.3em}
 .t1 .top{background:#222918;color:var(--paper)}
 .t1 header{border-bottom:1px solid #fff4}
-.t1 .brand svg,.t1 .phone svg,.t1 .details svg,.t1 .intro .kicker{color:var(--accent)}
+.t1 .phone svg,.t1 .details svg,.t1 .intro .kicker{color:var(--accent)}
 .t1 .brand strong{font-size:1.55em}
 .t1 .hero{padding:6.4vw var(--pad) 6.7vw}
 .t1 .hero h1{font-size:5.8vw;margin:1.55vw 0 1.85vw;line-height:1.09}
@@ -121,7 +121,7 @@ body{overflow-wrap:break-word}
 .portrait img{border-radius:50vw 50vw 0 0;max-height:85vh;object-fit:cover;object-position:center 16%}
 .cream{background:#eee7d8}
 .sage,footer{background:#232b1d;color:var(--paper)}
-.sage h2,.foot .brand svg{color:var(--accent)}
+.sage h2{color:var(--accent)}
 .link,.row a[href^=tel],.foot a[href^=tel]{display:inline-block;font-weight:600;line-height:1.5;border-bottom:1px solid;margin-top:.7em}
 .link:hover,.foot a:hover,.fine a:hover{opacity:.76}
 .tri{grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:4vw}
