@@ -27,6 +27,23 @@ Configurer SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, MAIL_FROM et MAIL_TO.
 
 ## Déploiement et sauvegarde
 
+Suivre le [parcours de PR](README.md#changements-techniques) pour chaque changement de code. Le projet Vercel `chiro-montcuq-preprod` utilise le nom **Production** pour son adresse stable de préproduction.
+
+**Vérifier la liaison Git** dans les paramètres Git du projet Vercel. Quand le dépôt est connecté, vérifier l’aperçu de la branche dans la PR puis, après fusion, contrôler le déploiement de `main` dans **Deployments**. Comparer le commit affiché avec celui de la fusion sur GitHub. Les aperçus sans variables Supabase utilisent les contenus du dépôt et le mode démo de l’éditeur.
+
+**Si la liaison Git est inactive**, déployer après fusion depuis un worktree propre et détaché. Depuis le dépôt principal, choisir un nom de dossier libre et sélectionner le projet existant `chiro-montcuq-preprod` lors de la liaison.
+
+```sh
+git fetch origin
+git worktree add --detach ../chiro-recette origin/main
+cd ../chiro-recette
+git log -1 --oneline
+npx vercel link --project chiro-montcuq-preprod
+npx vercel --prod
+```
+
+Vérifier les pages concernées sur [la préproduction](https://chiro-montcuq-preprod.vercel.app/). Si le changement comporte une migration Supabase, planifier son application séparément selon la section Configuration.
+
 Conserver INDEX_SITE à false pendant la recette. Le projet Vercel dédié à la préproduction peut utiliser sa propre branche principale et son adresse stable en vercel.app. L’en-tête X-Robots-Tag et robots.txt bloquent l’indexation par défaut. Toute personne disposant de l’adresse peut consulter la préproduction si la protection Vercel est désactivée. Ne pas inclure de données patient.
 
 Les pages sont préconstruites par Next.js. Une publication déclenche leur régénération et une actualisation horaire complète ce mécanisme. Si la lecture de Supabase échoue, Next.js conserve la dernière page générée. Un nouveau déploiement avec une base inaccessible doit échouer plutôt que rétablir les tarifs initiaux.
