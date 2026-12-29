@@ -28,15 +28,7 @@ export function Icon({ id = 'up' }) {
 export function Brand({ c }) {
   return (
     <a className="brand" href="/">
-      <svg aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="currentColor" strokeWidth="1.4">
-        {Array.from({ length: 6 }, (_, i) => (
-          <path
-            key={i}
-            d={`M30 55 Q${1 + 7 * i} 43 ${11 + 6 * i} ${18 - 3 * i} Q${32 + 5 * i} ${31 - 3 * i} 30 55Z`}
-          />
-        ))}
-        <circle cx="18" cy="9" r="3" fill="currentColor" stroke="none" />
-      </svg>
+      <img src="/assets/symbole.svg" width="72" height="253" alt="" />
       <span>
         {c.name}
         <br />
