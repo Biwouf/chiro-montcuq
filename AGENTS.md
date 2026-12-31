@@ -1,3 +1,10 @@
+## Changements techniques
+
+- Créer une branche par sujet dans un worktree depuis origin/main. Préserver les travaux en cours dans les autres dossiers.
+- Suivre le [parcours de PR](README.md#changements-techniques). Tester en local selon le changement, pousser la branche et ouvrir une PR en brouillon vers main. Pousser les corrections sur cette même branche.
+- Donner le lien de la PR et les résultats des contrôles. Attendre la validation de l’utilisateur avant de passer la PR en revue et de fusionner. Ne pas pousser directement sur main.
+- Vérifier la préproduction après la fusion. Les contenus éditoriaux passent par /admin.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
