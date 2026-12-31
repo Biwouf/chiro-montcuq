@@ -29,8 +29,8 @@ Chaque changement a sa branche, son dossier de travail et une seule PR vers `mai
    gh pr create --draft --base main --fill
    ```
 
-4. **Corriger sur la même branche.** Chaque nouveau commit envoyé avec `git push` met à jour la PR. GitHub Actions relance les tests et la compilation. Vérifier les résultats dans **Checks**.
-5. **Fusionner après validation.** Dans GitHub, cliquer sur **Ready for review** puis **Squash and merge** une fois les contrôles au vert. Vérifier ensuite la [préproduction](https://chiro-montcuq-preprod.vercel.app/). La bascule vers le domaine du cabinet est une opération distincte décrite dans le [guide de publication](LIRE-MOI.md#déploiement-et-sauvegarde).
+4. **Corriger sur la même branche.** Chaque nouveau commit envoyé avec `git push` met à jour la PR. Dans **Checks**, vérifier le résultat de **Tests et build** (GitHub Actions) puis ouvrir le lien **Preview** de Vercel pour tester la modification. Si Vercel demande une connexion, utiliser le compte qui a accès au projet. L’aperçu utilise les contenus du dépôt et le mode démo de l’éditeur sans les variables Supabase.
+5. **Fusionner après validation.** Dans GitHub, cliquer sur **Ready for review** puis **Squash and merge** une fois les contrôles au vert. Vercel déploie alors `main` sur la [préproduction](https://chiro-montcuq-preprod.vercel.app/). Dans [Deployments](https://vercel.com/biwoufs-projects/chiro-montcuq-preprod/deployments), vérifier que le déploiement **Production** est marqué **Ready** et correspond au commit de fusion. La bascule vers le domaine du cabinet est une opération distincte décrite dans le [guide de publication](LIRE-MOI.md#déploiement-et-sauvegarde).
 
 ## Essai local
 
